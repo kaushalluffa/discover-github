@@ -1,11 +1,15 @@
 # M12-T005 — Build Supabase clients
 
-[M12 overview](README.md) · Requires [M12-T004](T004-define-web-environment-validation.md)
+[M12 overview](README.md)
 
-## Files
+## Read first
 
-- `discover-github/src/lib/supabase-browser.ts`
-- `discover-github/src/lib/supabase-server.ts`
+[Supabase clients for SSR](https://supabase.com/docs/guides/auth/server-side/creating-a-client) — Compare the browser and server examples. Where does each client get the session?
+
+## Files to create or modify
+
+- **Create** `discover-github/src/lib/supabase-browser.ts`
+- **Create** `discover-github/src/lib/supabase-server.ts`
 
 ## Expected result
 
@@ -24,13 +28,6 @@ createBrowserClient(), createServerClient(requestContext)
 
 ```bash
 pnpm --dir discover-github add @supabase/supabase-js @supabase/ssr
-pnpm --dir discover-github exec vitest run
 ```
-
-## Checks
-
-- [ ] Two request clients isolated.
-- [ ] No service-role key.
-- [ ] Local query succeeds.
 
 **Next** [M12-T006 — Create basic routes and states](T006-create-basic-routes-and-states.md)

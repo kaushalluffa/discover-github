@@ -1,10 +1,14 @@
 # M09-T001 — Choose provider and budget
 
-[M09 overview](README.md) · Requires [M08-T010](../M08-inventory-review-export/T010-wire-export-options-and-audit.md)
+[M09 overview](README.md)
 
-## Files
+## Read first
 
-- `docs/decisions/ADR-006-ai.md`
+[OpenAI’s cost guide](https://platform.openai.com/docs/guides/cost-optimization) — Use this provider as an example. How would you estimate the maximum cost of one README and one reply?
+
+## Files to create or modify
+
+- **Optional notes** `docs/roadmap/04-TECHNICAL-DECISIONS.md`
 
 ## Expected result
 
@@ -18,16 +22,5 @@ AIConfig = { model, maxInput, maxOutput, maxCost }
 2. Choose API or manual adapter
 3. Set per-run cap and consent
 4. No calls on discovery.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Decision and budget documented.
-- [ ] Missing AI key disables research only.
 
 **Next** [M09-T002 — Define research schema](T002-define-research-schema.md)

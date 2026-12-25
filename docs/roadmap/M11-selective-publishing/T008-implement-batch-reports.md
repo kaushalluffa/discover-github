@@ -1,10 +1,14 @@
 # M11-T008 — Implement batch reports
 
-[M11 overview](README.md) · Requires [M11-T007](T007-implement-apply-and-reconciliation.md)
+[M11 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/commands/publish.ts`
+[OWASP logging guide](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) — Which identifiers help you trace one failed repo in a batch without logging private content?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/commands/publish.ts`
 
 ## Expected result
 
@@ -25,10 +29,5 @@ publish apply --batch ID --target staging --confirm-ref REF
 # Replace ID and REF with the disposable staging batch/target.
 pnpm --dir discovery-engine run cli publish apply --batch ID --target staging --confirm-ref REF
 ```
-
-## Checks
-
-- [ ] Mixed batch yields exact receipts and retryable failure IDs.
-- [ ] Unapproved excluded.
 
 **Next** [M11-T009 — Implement metadata-only synchronization](T009-implement-metadata-only-synchronization.md)

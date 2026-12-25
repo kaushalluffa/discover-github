@@ -1,10 +1,14 @@
 # M09-T006 — Implement provider adapter
 
-[M09 overview](README.md) · Requires [M09-T005](T005-write-prompt-and-trust-rules.md)
+[M09 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/research/provider.ts`
+[AWS on timeouts and retries](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) — When could retrying a timed-out request charge you twice?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/research/provider.ts`
 
 ## Expected result
 
@@ -19,17 +23,5 @@ generate(input: Prompt, signal: AbortSignal): Promise<ProviderResult>
 3. Timeout and bounded retry
 4. Cap output
 5. Parse usage and errors
-6. Fake adapter for tests.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Fake adapter success/timeout/invalid response tested.
-- [ ] No automatic paid call.
 
 **Next** [M09-T007 — Persist research results](T007-persist-research-results.md)

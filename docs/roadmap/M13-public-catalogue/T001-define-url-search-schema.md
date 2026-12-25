@@ -1,10 +1,14 @@
 # M13-T001 — Define URL search schema
 
-[M13 overview](README.md) · Requires [M12-T008](../M12-website-foundation/T008-test-framework-build-and-responsive-shell.md)
+[M13 overview](README.md)
 
-## Files
+## Read first
 
-- `discover-github/src/lib/catalogue-search.ts`
+[TanStack search parameters](https://tanstack.com/router/latest/docs/framework/react/guide/search-params) — What should happen when someone opens a link with an invalid page number?
+
+## Files to create or modify
+
+- **Create** `discover-github/src/lib/catalogue-search.ts`
 
 ## Expected result
 
@@ -18,18 +22,6 @@ parseSearch(raw: unknown): CatalogueSearch
 2. Default stars desc, page=1, size=24 (proposed)
 3. Max size 100
 4. Clamp or reject invalid values consistently.
-
-## Commands
-
-```bash
-pnpm --dir discover-github exec vitest run
-```
-
-## Checks
-
-- [ ] Invalid page and sort normalized.
-- [ ] Zero minStars valid.
-- [ ] Unknown parameters handled.
 
 ## Coding notes
 

@@ -1,10 +1,14 @@
 # M13-T006 — Build search and filter controls
 
-[M13 overview](README.md) · Requires [M13-T005](T005-build-catalogue-loader.md)
+[M13 overview](README.md)
 
-## Files
+## Read first
 
-- `discover-github/src/components/catalogue-controls.tsx`
+[Updating search parameters in TanStack](https://tanstack.com/router/latest/docs/framework/react/guide/search-params) — How can changing one filter keep the others and reset the current page?
+
+## Files to create or modify
+
+- **Create** `discover-github/src/components/catalogue-controls.tsx`
 
 ## Expected result
 
@@ -19,17 +23,5 @@ CatalogueControls({ search, updateSearch })
 3. Reset page to 1 when filters/sort change
 4. Update URL via router, not local state only
 5. Clear filters.
-
-## Commands
-
-```bash
-pnpm --dir discover-github exec vitest run
-```
-
-## Checks
-
-- [ ] Back/forward preserves query.
-- [ ] Clear resets.
-- [ ] Typing doesn't create excessive history.
 
 **Next** [M13-T007 — Build responsive card grid](T007-build-responsive-card-grid.md)

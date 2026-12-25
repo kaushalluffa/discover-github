@@ -1,10 +1,14 @@
 # M06-T001 — Normalize listing records
 
-[M06 overview](README.md) · Requires [M05-T010](../M05-github-api-client/T010-test-client-edge-cases.md), [M04-T001](../M04-database-design/T001-design-canonical-repository-identity.md), [M05-T003](../M05-github-api-client/T003-implement-response-validation.md)
+[M06 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/discovery/normalize.ts`
+[GitHub’s listing response](https://docs.github.com/en/rest/repos/repos#list-public-repositories) — Which values can you copy directly, and what should happen when a field is missing?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/discovery/normalize.ts`
 
 ## Expected result
 
@@ -20,19 +24,9 @@ normalizeListing(row: ListingRepository): InventoryInput
 4. Keep source provenance
 5. Never overwrite richer metadata with absent fields.
 
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Zero retained, unknown null, enrichment survives listing replay.
-
 ## Coding notes
 
-Example listing fixture:
+Example GitHub response
 
 ```json
 {"id":101,"name":"tool","full_name":"dev/tool","private":false,"description":null,"html_url":"https://github.com/dev/tool"}

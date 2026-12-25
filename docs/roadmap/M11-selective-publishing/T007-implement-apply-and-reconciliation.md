@@ -1,10 +1,14 @@
 # M11-T007 — Implement apply and reconciliation
 
-[M11 overview](README.md) · Requires [M11-T006](T006-implement-production-transaction.md)
+[M11 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/publishing/apply.ts`
+[AWS on safe retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) — If the database commits but the response is lost, how can the next attempt recognize the same publication?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/publishing/apply.ts`
 
 ## Expected result
 
@@ -17,18 +21,6 @@ applyApproved(batchId: string, target: PublishTarget): Promise<ApplyResult>
 1. Revalidate frozen approval, require typed target confirmation, compute idempotency key
 2. Write remote transaction then record local receipt
 3. If ack lost query receipt to reconcile.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Simulate remote commit then local crash.
-- [ ] Retry finds receipt.
-- [ ] No extra repo.
 
 ## Coding notes
 

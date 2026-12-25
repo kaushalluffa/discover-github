@@ -1,9 +1,4 @@
-# M09 — Ai Research
-**Status:** Not started  
-**Purpose:** Research explicitly selected repositories with evidence, budget and human review.  
-**Prerequisite:** [M08 complete](../M08-inventory-review-export/README.md)
-
-## Ordered tasks
+# M09 — Research selected repos
 
 - [ ] [M09-T001 — Choose provider and budget](T001-choose-provider-and-budget.md)
 - [ ] [M09-T002 — Define research schema](T002-define-research-schema.md)
@@ -13,18 +8,5 @@
 - [ ] [M09-T006 — Implement provider adapter](T006-implement-provider-adapter.md)
 - [ ] [M09-T007 — Persist research results](T007-persist-research-results.md)
 - [ ] [M09-T008 — Implement human review and rerun](T008-implement-human-review-and-rerun.md)
-- [ ] [M09-T009 — Test cost and failure gates](T009-test-cost-and-failure-gates.md)
 
-## Common issues
-
-- Use the fake provider or local draft; distinguish invalid evidence/output from provider errors. Never retry paid calls blindly.
-
-## Verification commands
-
-```bash
-pnpm --dir discovery-engine run test
-# Use the mock provider first; a real request needs explicit budget approval.
-```
-
-Return to [master progress](../01-PROGRESS.md).
-Next: [M10](../M10-editorial-workflow/README.md)
+[Roadmap](../00-START-HERE.md) · [Write optional articles](../M10-editorial-workflow/README.md)

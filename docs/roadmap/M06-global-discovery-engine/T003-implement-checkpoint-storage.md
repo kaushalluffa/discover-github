@@ -1,10 +1,14 @@
 # M06-T003 — Implement checkpoint storage
 
-[M06 overview](README.md) · Requires [M06-T002](T002-implement-page-upsert.md)
+[M06 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/database/checkpoints.ts`
+[GitHub’s since parameter](https://docs.github.com/en/rest/repos/repos#list-public-repositories) — What should the next run remember when the final response has no next link?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/database/checkpoints.ts`
 
 ## Expected result
 
@@ -18,17 +22,5 @@ loadCheckpoint(stream: string): Promise<Checkpoint>
 2. Initial URL /repositories?since=0
 3. Compare cursor monotonically
 4. Store terminal observation without losing last seen ID.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Missing stream initializes.
-- [ ] Unchanged/decreasing cursor fails.
-- [ ] End retains highwater.
 
 **Next** [M06-T004 — Implement atomic page transaction](T004-implement-atomic-page-transaction.md)

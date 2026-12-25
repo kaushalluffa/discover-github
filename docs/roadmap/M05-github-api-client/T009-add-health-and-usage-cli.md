@@ -1,10 +1,14 @@
 # M05-T009 — Add health and usage CLI
 
-[M05 overview](README.md) · Requires [M05-T008](T008-add-repository-detail-endpoints.md)
+[M05 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/commands/github.ts`
+[GitHub rate limit status](https://docs.github.com/en/rest/rate-limit/rate-limit#get-rate-limit-status-for-the-authenticated-user) — Which values would you display for the core and search quotas?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/commands/github.ts`
 
 ## Expected result
 
@@ -17,16 +21,5 @@ github health
 1. Wire command to small authenticated request
 2. Display status, resource quota, reset UTC and budget
 3. Redact authorization
-4. Live smoke optional.
 
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] pnpm --dir discovery-engine run cli github health reports values or actionable token error.
-
-**Next** [M05-T010 — Test client edge cases](T010-test-client-edge-cases.md)
+**Next** [Find repos and resume downloads](../M06-global-discovery-engine/README.md)

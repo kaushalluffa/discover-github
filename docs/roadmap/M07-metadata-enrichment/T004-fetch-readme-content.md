@@ -1,10 +1,14 @@
 # M07-T004 — Fetch README content
 
-[M07 overview](README.md) · Requires [M07-T003](T003-persist-detail-metadata.md)
+[M07 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/github/readme.ts`
+[Getting a repository README](https://docs.github.com/en/rest/repos/contents#get-a-repository-readme) — Find the encoding, size and content fields. What should you check before decoding?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/github/readme.ts`
 
 ## Expected result
 
@@ -20,16 +24,5 @@ getReadme(owner: string, repo: string): Promise<ReadmeResult>
 4. Cap bytes
 5. Missing README explicit
 6. Retain source URL/commit where available.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Missing and oversized content handled.
-- [ ] No execution of README or links.
 
 **Next** [M07-T005 — Fetch language breakdown](T005-fetch-language-breakdown.md)

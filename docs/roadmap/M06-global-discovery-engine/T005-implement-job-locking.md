@@ -1,10 +1,14 @@
 # M06-T005 — Implement job locking
 
-[M06 overview](README.md) · Requires [M06-T004](T004-implement-atomic-page-transaction.md)
+[M06 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/database/jobs.ts`
+[PostgreSQL advisory locks](https://www.postgresql.org/docs/current/explicit-locking.html#ADVISORY-LOCKS) — Compare session and transaction locks. Which lasts across several page commits?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/database/jobs.ts`
 
 ## Expected result
 
@@ -18,17 +22,5 @@ withStreamLock<T>(stream: string, run: () => Promise<T>): Promise<T>
 2. Reject concurrent same-stream runners
 3. Release in finally
 4. Record stale job recovery.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Second worker refuses.
-- [ ] Crash/restart can recover.
-- [ ] No duplicate cursor updates.
 
 **Next** [M06-T006 — Implement discovery loop](T006-implement-discovery-loop.md)

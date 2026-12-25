@@ -1,12 +1,14 @@
 # M02-T003 — Configure TypeScript
 
-[M02 overview](README.md) · Requires [M02-T002](T002-initialize-npm-workspaces.md)
+[M02 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/tsconfig.json`
-- `discovery-engine/package.json`
-- `discovery-engine/pnpm-lock.yaml`
+[TypeScript configuration](https://www.typescriptlang.org/tsconfig/) — Compare strict, noEmit and include with the checks you want for cli.ts.
+
+## Files to create or modify
+
+- **Create** `discovery-engine/tsconfig.json`
 
 ## Expected result
 
@@ -14,21 +16,14 @@ The CLI uses strict NodeNext resolution. The web package retains its bundler con
 
 ## Steps
 
-1. Add TypeScript, tsx and Node types compatible with ADR-002.
-2. Enable strict, noUncheckedIndexedAccess, NodeNext module and resolution settings, and noEmit. Include cli.ts, src/ and test/.
-3. Add a typecheck script running tsc. Verify a temporary type error, then remove the fixture.
+1. Check the installed TypeScript, tsx and Node types against your chosen versions.
+2. Enable strict, noUncheckedIndexedAccess, NodeNext module and resolution settings, and noEmit. Include cli.ts and src/.
 
 ## Commands
 
 ```bash
-pnpm --dir discovery-engine add -D typescript @types/node tsx
-pnpm --dir discovery-engine run typecheck
+pnpm --dir discovery-engine list typescript @types/node tsx
 ```
-
-## Checks
-
-- [ ] The incompatible assignment fails typecheck.
-- [ ] The clean engine passes without changing web aliases.
 
 ## Troubleshooting
 

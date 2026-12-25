@@ -1,9 +1,4 @@
-# M17 — Future Enhancements
-**Status:** Deferred / optional  
-**Purpose:** Optional backlog only; complete MVP before promoting an experiment.  
-**Prerequisite:** [M16 complete](../M16-production-operations/README.md)
-
-## Ordered tasks
+# M17 — Ideas for later
 
 - [ ] [M17-T001 — Schedule incremental discovery](T001-schedule-incremental-discovery.md)
 - [ ] [M17-T002 — Track star growth history](T002-track-star-growth-history.md)
@@ -13,12 +8,4 @@
 - [ ] [M17-T006 — Evaluate trend discovery reconciliation](T006-evaluate-trend-discovery-reconciliation.md)
 - [ ] [M17-T007 — Consider analytics and notifications](T007-consider-analytics-and-notifications.md)
 
-## Verification commands
-
-```bash
-# No command is required until this optional task is promoted.
-# Use a disposable local environment for experiments.
-```
-
-Return to [master progress](../01-PROGRESS.md).
-Next: None — reassess optional backlog.
+[Roadmap](../00-START-HERE.md) · [Roadmap](../00-START-HERE.md)

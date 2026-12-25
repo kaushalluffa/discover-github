@@ -1,11 +1,15 @@
 # M02-T001 — Check the existing repository and ignore rules
 
-[M02 overview](README.md) · Requires [M01-T008](../M01-environment-setup/T008-document-environment-gate.md)
+[M02 overview](README.md)
 
-## Files
+## Read first
 
-- `README.md`
-- `.gitignore`
+[Git ignore rules](https://git-scm.com/docs/gitignore) — Why might Git still track a file after you add an ignore rule?
+
+## Files to create or modify
+
+- **Create** `README.md`
+- **Create** `.gitignore`
 
 ## Expected result
 
@@ -21,17 +25,12 @@ One repository contains the two projects and the roadmap.
 
 ```bash
 git rev-parse --show-toplevel
-git status --short
+
 git check-ignore discovery-engine/.env discover-github/.env discovery-engine/node_modules/example
 ```
-
-## Checks
-
-- [ ] The root resolves to git-trend and the README links to the roadmap.
-- [ ] The ignore check prints all three samples and both lockfiles can be tracked.
 
 ## Troubleshooting
 
 Use git check-ignore -v on individual paths to identify the applicable rule.
 
-**Next** [M02-T002 — Initialize the discovery engine package](T002-initialize-npm-workspaces.md)
+**Next** [M02-T002 — Check the discovery engine package](T002-initialize-npm-workspaces.md)

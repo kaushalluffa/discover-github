@@ -1,10 +1,14 @@
 # M07-T005 — Fetch language breakdown
 
-[M07 overview](README.md) · Requires [M07-T004](T004-fetch-readme-content.md)
+[M07 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/github/languages.ts`
+[GitHub language breakdown](https://docs.github.com/en/rest/repos/repos#list-repository-languages) — What do the numbers beside each language measure?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/github/languages.ts`
 
 ## Expected result
 
@@ -17,17 +21,5 @@ getLanguages(owner: string, repo: string): Promise<Record<string, number>>
 1. Validate nonnegative byte counts
 2. No need if primary language enough
 3. Sanitize names and persist source timestamp.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Empty map accepted.
-- [ ] Negative bytes rejected.
-- [ ] Total bytes calculated correctly.
 
 **Next** [M07-T006 — Handle topic and license metadata](T006-handle-topic-and-license-metadata.md)

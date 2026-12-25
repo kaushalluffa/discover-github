@@ -2,7 +2,7 @@
 
 ## Project layout
 
-Build the public site in `discover-github/` and the Mac CLI in `discovery-engine/`. Keep this roadmap in `docs/roadmap/`. See the [implementation plan](07-IMPLEMENTATION-PLAN.md) for proposed additions and verification.
+Build the public site in `discover-github/` and the Mac CLI in `discovery-engine/`. Keep this roadmap in `docs/roadmap/`. See the [implementation plan](07-IMPLEMENTATION-PLAN.md) for a suggested order.
 
 ## Confirmed
 - Node.js terminal CLI running on the user's Mac; Docker, Git/GitHub available; no Python implementation and no SQLite.
@@ -15,17 +15,8 @@ Build the public site in `discover-github/` and the Mac CLI in `discovery-engine
 - Public catalogue, repo details, sign-in and user's private saved repositories. Dark mode only, shadcn cards, mobile/tablet/desktop, search/filter/sort and URL pagination. No account required for reading.
 - Schema migrations separate from data publishing. No full database copying or production user/saves overwrite.
 
-## Open / proposed
-See [decision register](04-TECHNICAL-DECISIONS.md). In particular, previous “Who can publish = public” was a form value whose displayed option was owner-only. We must explicitly confirm publication authority in M00. Default proposal is owner-only writes, public reads, and optionally moderated contributions later. Never allow unchecked anonymous writes.
+## Keep the site independent
 
-## User journeys and MVP acceptance
-1. Operator starts bounded global discovery, stops/restarts it, sees no duplicate IDs or lost committed pages.
-2. Operator queries by stars, language, topic or status, excludes a record, and confirms it does not return in the pending review queue. Exports a filtered workbook.
-3. Operator selects a repo, enriches detail/README and optionally generates evidence-based AI research, then prepares a human-approved revision.
-4. Operator previews and approves selected rows, publishes idempotently, verifies production receipt; metadata-only sync preserves article; withdrawal hides public data without destroying bookmarks.
-5. Signed-out visitor browses public cards, searches, filters, sorts and paginates with shareable URL; detail works with and without article.
-6. Signed-in visitor saves/unsaves items, and another user cannot read/change their list.
-7. Production operates independently of Mac and has tested backups, RLS and recovery.
+Visitors can browse while your Mac is off. Keep a repo’s ID and saved bookmarks when you withdraw it. A repeated publish should update the same entry. Keep backups before resets.
 
-## Nonfunctional provisional targets (confirm in M00)
-Bounded jobs by pages/requests/time; stable keyset or bounded offset queries; <100 results per web query (24 default); initial catalogue p95 query target under 500 ms on representative 10k synthetic rows, measured rather than promised; accessible keyboard controls and 320px width; local inventory backup before destructive reset; RPO/RTO set before production.
+[Choices for later](04-TECHNICAL-DECISIONS.md)

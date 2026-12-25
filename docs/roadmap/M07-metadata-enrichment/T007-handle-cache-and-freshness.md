@@ -1,10 +1,14 @@
 # M07-T007 — Handle cache and freshness
 
-[M07 overview](README.md) · Requires [M07-T006](T006-handle-topic-and-license-metadata.md)
+[M07 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/enrichment/refresh.ts`
+[GitHub conditional requests](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api#use-conditional-requests-if-appropriate) — Which header lets you reuse a saved response when GitHub returns 304?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/enrichment/refresh.ts`
 
 ## Expected result
 
@@ -18,16 +22,5 @@ needsRefresh(last: Date | null, ttlMs: number): boolean
 2. Handle 304 without deleting stored values
 3. Record checked_at separately
 4. Set published refresh priority.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] 304 retains previous body and updates checked_at.
-- [ ] Stale rows queued.
 
 **Next** [M07-T008 — Handle unavailable repositories](T008-handle-unavailable-repositories.md)

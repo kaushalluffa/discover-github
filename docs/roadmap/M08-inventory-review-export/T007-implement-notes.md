@@ -1,10 +1,14 @@
 # M08-T007 — Implement notes
 
-[M08 overview](README.md) · Requires [M08-T006](T006-implement-exclusion-and-restore.md)
+[M08 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/commands/notes.ts`
+[node-postgres parameterized queries](https://node-postgres.com/features/queries) — How would you store a note containing quotes and line breaks without changing the SQL?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/commands/notes.ts`
 
 ## Expected result
 
@@ -18,16 +22,5 @@ repos note --id ID --text TEXT
 2. Private only
 3. Show timestamps
 4. Allow export only if explicitly requested.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Special characters preserved.
-- [ ] No public payload includes notes.
 
 **Next** [M08-T008 — Implement inventory stats](T008-implement-inventory-stats.md)

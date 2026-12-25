@@ -1,10 +1,14 @@
 # M09-T008 — Implement human review and rerun
 
-[M09 overview](README.md) · Requires [M09-T007](T007-persist-research-results.md)
+[M09 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/commands/research-review.ts`
+[OpenAI’s safety practices](https://platform.openai.com/docs/guides/safety-best-practices) — Read the human oversight section. What source material would you show beside each claim?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/commands/research-review.ts`
 
 ## Expected result
 
@@ -19,15 +23,4 @@ research review --id RUN_ID --approve
 3. Require explicit force for changed/same-source regeneration
 4. Preserve previous revisions.
 
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Review approval does not publish.
-- [ ] Forced rerun creates new version.
-
-**Next** [M09-T009 — Test cost and failure gates](T009-test-cost-and-failure-gates.md)
+**Next** [Write optional articles](../M10-editorial-workflow/README.md)

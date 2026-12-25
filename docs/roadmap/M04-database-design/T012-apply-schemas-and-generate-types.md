@@ -1,12 +1,15 @@
 # M04-T012 — Apply schemas and generate types
 
-[M04 overview](README.md) · Requires [M04-T011](T011-configure-grants-and-rls.md)
+[M04 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/database/types.ts`
-- `discover-github/src/lib/database.types.ts`
-- `supabase/seed.sql`
+[Generating Supabase TypeScript types](https://supabase.com/docs/guides/api/rest/generating-types) — How do you limit the generated types to the public schema?
+
+## Files to create or modify
+
+- **Generate** `discovery-engine/src/database/types.ts`
+- **Generate** `discover-github/src/lib/database.types.ts`
 
 ## Expected result
 
@@ -18,8 +21,7 @@ generated Database types
 
 1. Apply shared migrations locally
 2. Provision private SQL separately
-3. Create synthetic zero/null-star, hidden and optional article fixtures
-4. ./discovery-engine/node_modules/.bin/supabase gen types typescript --local (verify CLI flags) for public schema.
+3. ./discovery-engine/node_modules/.bin/supabase gen types typescript --local (verify CLI flags) for public schema.
 
 ## Commands
 
@@ -29,9 +31,4 @@ generated Database types
 cp discovery-engine/src/database/types.ts discover-github/src/lib/database.types.ts
 ```
 
-## Checks
-
-- [ ] Types compile.
-- [ ] Test seeds contain no real users or credentials.
-
-**Next** [M04-T013 — Verify schema and backup gate](T013-verify-schema-and-backup-gate.md)
+**Next** [Connect to GitHub](../M05-github-api-client/README.md)

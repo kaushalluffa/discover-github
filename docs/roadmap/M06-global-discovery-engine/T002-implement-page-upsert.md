@@ -1,10 +1,14 @@
 # M06-T002 — Implement page upsert
 
-[M06 overview](README.md) · Requires [M06-T001](T001-normalize-listing-records.md)
+[M06 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/database/inventory.ts`
+[PostgreSQL INSERT and ON CONFLICT](https://www.postgresql.org/docs/current/sql-insert.html) — Which columns should stay untouched when a repository appears a second time?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/database/inventory.ts`
 
 ## Expected result
 
@@ -19,16 +23,5 @@ upsertPage(tx: PoolClient, rows: InventoryInput[]): Promise<PageCounts>
 3. Preserve first discovered date and review
 4. Reject private records
 5. Handle null metadata without stale overwrite.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Repeat page inserts no duplicates.
-- [ ] Review notes and stats preserved.
 
 **Next** [M06-T003 — Implement checkpoint storage](T003-implement-checkpoint-storage.md)

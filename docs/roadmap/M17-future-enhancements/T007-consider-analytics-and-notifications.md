@@ -1,10 +1,14 @@
 # M17-T007 — Consider analytics and notifications
 
-[M17 overview](README.md) · Requires [M17-T006](T006-evaluate-trend-discovery-reconciliation.md)
+[M17 overview](README.md)
 
-## Files
+## Read first
 
-- `docs/experiments/analytics-notifications.md`
+[W3C privacy principles](https://www.w3.org/TR/privacy-principles/) — What could you measure without recording individual browsing histories?
+
+## Files to create or modify
+
+- **Optional notes** `docs/experiments/analytics-notifications.md`
 
 ## Expected result
 
@@ -18,15 +22,4 @@ privacy-first opt-in
 2. Assess costs
 3. Do not track unnecessary identifiers.
 
-## Commands
-
-```bash
-# No command is required until this optional task is promoted.
-# Use a disposable local environment for experiments.
-```
-
-## Checks
-
-- [ ] Privacy review and measurable value before implementation.
-
-**Next** End of roadmap.
+**Next** [Roadmap](../00-START-HERE.md)

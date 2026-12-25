@@ -1,10 +1,14 @@
 # M07-T009 — Implement enrichment CLI
 
-[M07 overview](README.md) · Requires [M07-T008](T008-handle-unavailable-repositories.md)
+[M07 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/commands/enrich.ts`
+[Commander option conflicts](https://github.com/tj/commander.js#more-configuration) — How can you prevent a single-repository command from also selecting a batch?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/commands/enrich.ts`
 
 ## Expected result
 
@@ -24,10 +28,5 @@ enrich --id ID --type detail/readme/languages
 ```bash
 pnpm --dir discovery-engine run cli enrich --id ID --type detail
 ```
-
-## Checks
-
-- [ ] One failed README doesn't discard successful detail.
-- [ ] Budget respected.
 
 **Next** [M07-T010 — Audit ranking completeness](T010-audit-ranking-completeness.md)

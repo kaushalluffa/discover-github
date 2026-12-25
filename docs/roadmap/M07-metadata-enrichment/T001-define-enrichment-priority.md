@@ -1,11 +1,15 @@
 # M07-T001 — Define enrichment priority
 
-[M07 overview](README.md) · Requires [M06-T011](../M06-global-discovery-engine/T011-measure-and-test-controlled-crawl.md)
+[M07 overview](README.md)
 
-## Files
+## Read first
 
-- `docs/contracts/enrichment.md`
-- `discovery-engine/src/enrichment/policy.ts`
+[GitHub request budgets](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) — Given a limited quota, which repositories would you refresh first?
+
+## Files to create or modify
+
+- **Optional notes** `docs/contracts/enrichment.md`
+- **Create** `discovery-engine/src/enrichment/policy.ts`
 
 ## Expected result
 
@@ -19,18 +23,6 @@ selectCandidates(limit: number): Promise<GithubId[]>
 2. Avoid mandatory full detail fetch
 3. Document ranking is among measured stats
 4. Allow deliberate bulk budget.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Unknown stars shown separately.
-- [ ] Zero remains rankable.
-- [ ] Limits honored.
 
 ## Coding notes
 

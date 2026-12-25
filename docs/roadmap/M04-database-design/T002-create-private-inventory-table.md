@@ -1,10 +1,14 @@
 # M04-T002 — Create private inventory table
 
-[M04 overview](README.md) · Requires [M04-T001](T001-design-canonical-repository-identity.md)
+[M04 overview](README.md)
 
-## Files
+## Read first
 
-- `supabase/local/001_inventory.sql`
+[PostgreSQL check constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) — How do you allow an unknown star count and zero while rejecting negative values?
+
+## Files to create or modify
+
+- **Create** `supabase/local/001_inventory.sql`
 
 ## Expected result
 
@@ -18,21 +22,6 @@ research.repositories
 2. Name, owner, full_name, URLs, nullable metadata fields, discovered_at, last_seen_at, metadata_synced_at
 3. Check counts >=0
 4. Avoid raw JSON unless justified.
-
-## Commands
-
-```bash
-./discovery-engine/node_modules/.bin/supabase status
-# Shared migrations: verify pinned CLI local flags before applying.
-./discovery-engine/node_modules/.bin/supabase db push --help
-# On a disposable local database only, run migration and policy tests.
-```
-
-## Checks
-
-- [ ] Duplicate ID rejected.
-- [ ] Nullable stars distinct from 0.
-- [ ] Negative count rejected.
 
 ## Coding notes
 
@@ -51,6 +40,6 @@ create table research.repositories (
 );
 ```
 
-A null check passes for unknown stars. Do not default stars to zero. Add an explicit source timestamp for detail fields and avoid writing them from sparse listing payloads. Use decimal strings for IDs at the JS/SQL boundary. Test inserts (ID 101, stars null), (ID 102, stars 0), duplicate 101 and stars -1; only the first two should persist.
+A null check passes for unknown stars. Do not default stars to zero. Add an explicit source timestamp for detail fields and avoid writing them from sparse listing payloads. Use decimal strings for IDs at the JS/SQL boundary.
 
 **Next** [M04-T003 — Create discovery state tables](T003-create-discovery-state-tables.md)

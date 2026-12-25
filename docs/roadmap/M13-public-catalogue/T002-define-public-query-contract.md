@@ -1,10 +1,14 @@
 # M13-T002 — Define public query contract
 
-[M13 overview](README.md) · Requires [M13-T001](T001-define-url-search-schema.md), [M04-T011](../M04-database-design/T011-configure-grants-and-rls.md), [M12-T005](../M12-website-foundation/T005-build-supabase-clients.md)
+[M13 overview](README.md)
 
-## Files
+## Read first
 
-- `discover-github/src/lib/catalogue.ts`
+[Supabase select](https://supabase.com/docs/reference/javascript/select) — List the columns a public card needs. Which fields can you leave out?
+
+## Files to create or modify
+
+- **Create** `discover-github/src/lib/catalogue.ts`
 
 ## Expected result
 
@@ -19,17 +23,5 @@ listPublished(query: CatalogueSearch): Promise<CataloguePage>
 3. Filter withdrawn rows with RLS as enforcement
 4. Parameter-safe text search via RPC or escaped supported filter
 5. Stable sort tie-break ID.
-
-## Commands
-
-```bash
-pnpm --dir discover-github exec vitest run
-```
-
-## Checks
-
-- [ ] Anon reads published only.
-- [ ] Hidden rows absent.
-- [ ] Injection string treated as text.
 
 **Next** [M13-T003 — Implement search and facets](T003-implement-search-and-facets.md)

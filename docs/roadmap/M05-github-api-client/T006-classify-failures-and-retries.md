@@ -1,10 +1,14 @@
 # M05-T006 — Classify failures and retries
 
-[M05 overview](README.md) · Requires [M05-T005](T005-track-api-rate-limits.md)
+[M05 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/github/retry.ts`
+[GitHub REST errors](https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api) — What clues distinguish a rate limit from a permissions error when both return 403?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/github/retry.ts`
 
 ## Expected result
 
@@ -19,17 +23,6 @@ retryDecision(status: number, state: RateState): RetryDecision
 3. 429 retry
 4. 5xx/timeouts bounded
 5. Honor Retry-After or reset, minimum secondary delay, jitter and cancellation.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Mock clock verifies wait, max attempts and nonretryable 404.
-- [ ] No busy loop.
 
 ## Coding notes
 

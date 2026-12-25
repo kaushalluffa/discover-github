@@ -1,10 +1,14 @@
 # M13-T008 — Build pagination UI
 
-[M13 overview](README.md) · Requires [M13-T007](T007-build-responsive-card-grid.md)
+[M13 overview](README.md)
 
-## Files
+## Read first
 
-- `discover-github/src/components/pagination.tsx`
+[shadcn/ui Pagination](https://ui.shadcn.com/docs/components/pagination) — How would you keep the current filters in the Next link?
+
+## Files to create or modify
+
+- **Create** `discover-github/src/components/pagination.tsx`
 
 ## Expected result
 
@@ -20,16 +24,4 @@ Pagination({ page, size, total, navigate })
 4. Show current page and range
 5. Browser navigation linkable.
 
-## Commands
-
-```bash
-pnpm --dir discover-github exec vitest run
-```
-
-## Checks
-
-- [ ] Page 2 URL retains filters.
-- [ ] First prev disabled.
-- [ ] Empty results sensible.
-
-**Next** [M13-T009 — Benchmark catalogue queries](T009-benchmark-catalogue-queries.md)
+**Next** [Show repo details](../M14-repository-details/README.md)

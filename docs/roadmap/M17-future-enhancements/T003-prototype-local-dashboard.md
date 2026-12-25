@@ -1,10 +1,14 @@
 # M17-T003 — Prototype local dashboard
 
-[M17 overview](README.md) · Requires [M17-T002](T002-track-star-growth-history.md)
+[M17 overview](README.md)
 
-## Files
+## Read first
 
-- `docs/experiments/local-dashboard.md`
+[Thinking in React](https://react.dev/learn/thinking-in-react) — Sketch the searchable table from the example using your own review queue.
+
+## Files to create or modify
+
+- **Optional notes** `docs/experiments/local-dashboard.md`
 
 ## Expected result
 
@@ -18,17 +22,5 @@ private operator UI
 2. Reuse local API/query contracts
 3. Bind localhost and authenticate if needed
 4. Never expose private research schema to public website.
-
-## Commands
-
-```bash
-# No command is required until this optional task is promoted.
-# Use a disposable local environment for experiments.
-```
-
-## Checks
-
-- [ ] Prototype lists review queue.
-- [ ] Public site has no access.
 
 **Next** [M17-T004 — Evaluate moderated community contributions](T004-evaluate-moderated-community-contributions.md)

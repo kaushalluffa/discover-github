@@ -1,10 +1,14 @@
 # M14-T003 — Build detail page
 
-[M14 overview](README.md) · Requires [M14-T002](T002-implement-public-detail-fetch.md)
+[M14 overview](README.md)
 
-## Files
+## Read first
 
-- `discover-github/src/routes/repos/$slug.tsx`
+[React conditional rendering](https://react.dev/learn/conditional-rendering) — Decide what the page should show when a license, summary or star count is missing.
+
+## Files to create or modify
+
+- **Create** `discover-github/src/routes/repos/$slug.tsx`
 
 ## Expected result
 
@@ -16,17 +20,5 @@ RepositoryDetailPage({ repo })
 
 1. Show description, source links, language/topics/license, stars/forks, last sync, optional approved summary
 2. Distinguish GitHub vs editorial metadata.
-
-## Commands
-
-```bash
-pnpm --dir discover-github exec vitest run
-```
-
-## Checks
-
-- [ ] Unknown fields labeled.
-- [ ] Valid original GitHub link.
-- [ ] No article placeholder needed.
 
 **Next** [M14-T004 — Render safe Markdown article](T004-render-safe-markdown-article.md)

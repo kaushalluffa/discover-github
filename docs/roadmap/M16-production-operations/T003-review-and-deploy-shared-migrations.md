@@ -1,10 +1,14 @@
 # M16-T003 — Review and deploy shared migrations
 
-[M16 overview](README.md) · Requires [M16-T002](T002-create-hosted-supabase-project.md), [M04-T013](../M04-database-design/T013-verify-schema-and-backup-gate.md), [M11-T011](../M11-selective-publishing/T011-test-publication-gateway.md)
+[M16 overview](README.md)
 
-## Files
+## Read first
 
-- `docs/runbooks/migrations.md`
+[Supabase database migrations](https://supabase.com/docs/guides/local-development/database-migrations) — Trace a migration from local development to a linked project. Where do you check the target?
+
+## Files to create or modify
+
+- **Optional notes** `docs/runbooks/migrations.md`
 
 ## Expected result
 
@@ -31,12 +35,6 @@ remote migration gate
 ./discovery-engine/node_modules/.bin/supabase db push --remote --dry-run
 # ./discovery-engine/node_modules/.bin/supabase db push --remote  # intentional gated action, never run on wrong target
 ```
-
-## Checks
-
-- [ ] Dry run list matches shared DDL.
-- [ ] Migrations applied only to expected ref.
-- [ ] RLS tests pass.
 
 ## Coding notes
 

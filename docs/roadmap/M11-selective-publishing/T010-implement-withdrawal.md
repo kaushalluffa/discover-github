@@ -1,10 +1,14 @@
 # M11-T010 — Implement withdrawal
 
-[M11 overview](README.md) · Requires [M11-T009](T009-implement-metadata-only-synchronization.md)
+[M11 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/publishing/withdraw.ts`
+[Supabase row level security](https://supabase.com/docs/guides/database/postgres/row-level-security) — How can a read policy hide a withdrawn repo while keeping its saved bookmarks?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/publishing/withdraw.ts`
 
 ## Expected result
 
@@ -19,15 +23,4 @@ publish withdraw --id ID --target staging
 3. Explicit confirmation and republish policy
 4. No hard delete.
 
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Public read hides repo and article.
-- [ ] Bookmark record preserved but UI hides or labels unavailable.
-
-**Next** [M11-T011 — Test publication gateway](T011-test-publication-gateway.md)
+**Next** [Set up the website](../M12-website-foundation/README.md)

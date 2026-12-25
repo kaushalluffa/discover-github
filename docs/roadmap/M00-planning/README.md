@@ -1,30 +1,13 @@
-# M00 — Planning
-**Status:** Not started  
-**Purpose:** Confirm scope and establish decision log before implementation.  
-**Prerequisite:** None
+# M00 — Start with one page of repos
 
-## Ordered tasks
+**Read first** [GitHub’s repository response](https://docs.github.com/en/rest/repos/repos#get-a-repository). Which fields would help you decide whether a repo is worth opening?
 
-- [ ] [M00-T001 — Define MVP boundaries](T001-define-mvp-boundaries.md)
-- [ ] [M00-T002 — Clarify publication authority](T002-clarify-publication-authority.md)
-- [ ] [M00-T003 — Pin Node and pnpm for TypeScript](T003-choose-language-and-runtime.md)
-- [ ] [M00-T004 — Document the TanStack Start architecture](T004-compare-website-frameworks.md)
-- [ ] [M00-T005 — Define discovery scope and budget](T005-define-discovery-scope-and-budget.md)
-- [ ] [M00-T006 — Specify card and detail contract](T006-specify-card-and-detail-contract.md)
-- [ ] [M00-T007 — Define workflow states](T007-define-workflow-states.md)
-- [ ] [M00-T008 — Decide auth and editorial scope](T008-decide-auth-and-editorial-scope.md)
-- [ ] [M00-T009 — Approve blueprint and freeze MVP](T009-approve-blueprint-and-freeze-mvp.md)
+Start with one page of public repos. Fetch it from the terminal, save it on your Mac, then pick one repo to publish on the website.
 
-## Common issues
+- Keep the GitHub ID so you can recognize the repo after a rename.
+- Show its name, description, language, stars and link. Include zero-star repos. Leave unknown counts blank.
+- Keep the full list and your notes private. Only share repos you choose to publish.
 
-- If a decision is disputed or evidence is missing, mark it OPEN in the decision log; do not silently make it a requirement. Defer implementation until the blocker is resolved.
+Articles, sign-in and bookmarks can wait until the catalogue works.
 
-## Verification commands
-
-```bash
-git status --short --untracked-files=all -- docs/product-scope.md docs/decisions docs/contracts
-git diff -- docs/product-scope.md docs/decisions docs/contracts
-```
-
-Return to [master progress](../01-PROGRESS.md).
-Next: [M01](../M01-environment-setup/README.md)
+[Next — Set up your Mac](../M01-environment-setup/README.md)

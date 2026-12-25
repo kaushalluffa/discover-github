@@ -1,10 +1,14 @@
 # M04-T009 — Create saved data migration
 
-[M04 overview](README.md) · Requires [M04-T008](T008-create-public-article-migration.md)
+[M04 overview](README.md)
 
-## Files
+## Read first
 
-- `supabase/migrations/<timestamp>_saved.sql`
+[Referencing Supabase users](https://supabase.com/docs/guides/auth/managing-user-data) — What should happen to bookmarks when a user account is deleted?
+
+## Files to create or modify
+
+- **Generate, then edit** `supabase/migrations/<timestamp>_saved.sql`
 
 ## Expected result
 
@@ -18,19 +22,5 @@ public.saved_repositories
 2. Created_at
 3. User deletion cascades saves
 4. Withdrawal preserves bookmark row.
-
-## Commands
-
-```bash
-./discovery-engine/node_modules/.bin/supabase status
-# Shared migrations: verify pinned CLI local flags before applying.
-./discovery-engine/node_modules/.bin/supabase db push --help
-# On a disposable local database only, run migration and policy tests.
-```
-
-## Checks
-
-- [ ] Duplicate save prevented.
-- [ ] Deletion cascade verified in fixture.
 
 **Next** [M04-T010 — Add indexes and search contract](T010-add-indexes-and-search-contract.md)

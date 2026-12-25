@@ -1,9 +1,4 @@
-# M05 — Github Api Client
-**Status:** Not started  
-**Purpose:** Build reusable REST client with response validation, bounded retries and request budgets.  
-**Prerequisite:** [M04 complete](../M04-database-design/README.md)
-
-## Ordered tasks
+# M05 — Connect to GitHub
 
 - [ ] [M05-T001 — Document API contracts](T001-document-api-contracts.md)
 - [ ] [M05-T002 — Implement HTTP configuration](T002-implement-http-configuration.md)
@@ -14,19 +9,5 @@
 - [ ] [M05-T007 — Implement request scheduler](T007-implement-request-scheduler.md)
 - [ ] [M05-T008 — Add repository detail endpoints](T008-add-repository-detail-endpoints.md)
 - [ ] [M05-T009 — Add health and usage CLI](T009-add-health-and-usage-cli.md)
-- [ ] [M05-T010 — Test client edge cases](T010-test-client-edge-cases.md)
 
-## Common issues
-
-- Inspect HTTP status, actual fixture and Link/rate-limit headers. Retry only when allowed; verify the last committed checkpoint before resuming.
-
-## Verification commands
-
-```bash
-pnpm --dir discovery-engine run test
-# Once the health command is implemented:
-pnpm --dir discovery-engine run cli github health
-```
-
-Return to [master progress](../01-PROGRESS.md).
-Next: [M06](../M06-global-discovery-engine/README.md)
+[Roadmap](../00-START-HERE.md) · [Find repos and resume downloads](../M06-global-discovery-engine/README.md)

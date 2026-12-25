@@ -1,10 +1,14 @@
 # M06-T007 — Wire bounded CLI flags
 
-[M06 overview](README.md) · Requires [M06-T006](T006-implement-discovery-loop.md)
+[M06 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/commands/discover.ts`
+[Commander option parsing](https://github.com/tj/commander.js#custom-option-processing) — How would you reject `--max-pages 0` before the first request?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/commands/discover.ts`
 
 ## Expected result
 
@@ -25,10 +29,5 @@ discover run --max-pages N --max-requests N --max-minutes N
 ```bash
 pnpm --dir discovery-engine run cli discover run --max-pages 2 --max-requests 2 --max-minutes 5
 ```
-
-## Checks
-
-- [ ] pnpm --dir discovery-engine run cli discover run --max-pages 2 stops at 2.
-- [ ] Invalid flags fail.
 
 **Next** [M06-T008 — Handle shutdown and rate limits](T008-handle-shutdown-and-rate-limits.md)

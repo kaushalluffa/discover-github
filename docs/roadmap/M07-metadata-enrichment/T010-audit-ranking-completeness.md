@@ -1,11 +1,14 @@
 # M07-T010 — Audit ranking completeness
 
-[M07 overview](README.md) · Requires [M07-T009](T009-implement-enrichment-cli.md)
+[M07 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/commands/coverage.ts`
-- `docs/benchmarks/enrichment.md`
+[PostgreSQL count functions](https://www.postgresql.org/docs/current/functions-aggregate.html) — Compare `count(*)` and `count(stars)` when one repository has zero stars and another has no measurement.
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/commands/coverage.ts`
 
 ## Expected result
 
@@ -25,9 +28,4 @@ repos coverage
 pnpm --dir discovery-engine run cli repos coverage
 ```
 
-## Checks
-
-- [ ] Rank report labeled measured subset.
-- [ ] Zero stars included in known count.
-
-**Next** [M08-T001 — Define query contract](../M08-inventory-review-export/T001-define-query-contract.md)
+**Next** [Review and export](../M08-inventory-review-export/README.md)

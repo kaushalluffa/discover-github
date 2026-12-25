@@ -1,10 +1,14 @@
 # M13-T007 — Build responsive card grid
 
-[M13 overview](README.md) · Requires [M13-T006](T006-build-search-and-filter-controls.md)
+[M13 overview](README.md)
 
-## Files
+## Read first
 
-- `discover-github/src/components/catalogue-grid.tsx`
+[Tailwind responsive design](https://tailwindcss.com/docs/responsive-design) — Start with one column. At what widths can two or three cards fit comfortably?
+
+## Files to create or modify
+
+- **Create** `discover-github/src/components/catalogue-grid.tsx`
 
 ## Expected result
 
@@ -18,16 +22,5 @@ CatalogueGrid({ items })
 2. Render real query results, count/empty/errors
 3. Avoid per-card GitHub API calls
 4. Key by stable ID.
-
-## Commands
-
-```bash
-pnpm --dir discover-github exec vitest run
-```
-
-## Checks
-
-- [ ] Grid visually usable at 320/768/1440.
-- [ ] No direct GitHub network requests.
 
 **Next** [M13-T008 — Build pagination UI](T008-build-pagination-ui.md)

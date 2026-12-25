@@ -1,14 +1,17 @@
 # M02-T007 — Define environment validation
 
-[M02 overview](README.md) · Requires [M02-T006](T006-add-test-runner.md)
+[M02 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/config.ts`
-- `discovery-engine/.env.example`
-- `discovery-engine/test/config.test.ts`
-- `discovery-engine/package.json`
-- `discovery-engine/pnpm-lock.yaml`
+[Zod basics](https://zod.dev/basics) — How would you report a missing setting without printing its value?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/config.ts`
+- **Create** `discovery-engine/.env.example`
+- **Modify** `discovery-engine/package.json`
+- **Managed by pnpm** `discovery-engine/pnpm-lock.yaml`
 
 ## Expected result
 
@@ -18,19 +21,12 @@ Validate settings only for the selected command.
 
 1. Define Zod schemas for LOCAL_DATABASE_URL, GITHUB_TOKEN and request limits. Document loading local settings with sanitized examples.
 2. Isolate the optional AI key and require PROD_DATABASE_URL and expected project reference only for gated production operations.
-3. Test redaction and missing configuration with synthetic inputs.
 
 ## Commands
 
 ```bash
 pnpm --dir discovery-engine add zod
-pnpm --dir discovery-engine run test
 ```
-
-## Checks
-
-- [ ] Missing variables are reported by name without values.
-- [ ] Help requires no credentials and local commands never require production access.
 
 ## Troubleshooting
 

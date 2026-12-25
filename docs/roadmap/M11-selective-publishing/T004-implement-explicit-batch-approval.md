@@ -1,10 +1,14 @@
 # M11-T004 — Implement explicit batch approval
 
-[M11 overview](README.md) · Requires [M11-T003](T003-build-preview-and-dry-run.md)
+[M11 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/database/approvals.ts`
+[OWASP on transaction approval](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html) — What should invalidate an approval if the target or selected repos change?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/database/approvals.ts`
 
 ## Expected result
 
@@ -18,16 +22,5 @@ approveManifest(manifest: PublishManifest): Promise<string>
 2. Require review actor and target
 3. Verify live record still approved at apply time
 4. Refuse edits since approval.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Tampering or changed review rejected.
-- [ ] Repeat approved hash deterministic.
 
 **Next** [M11-T005 — Provision isolated publish target](T005-provision-isolated-publish-target.md)

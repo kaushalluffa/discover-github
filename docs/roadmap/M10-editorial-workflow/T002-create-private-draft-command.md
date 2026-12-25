@@ -1,10 +1,14 @@
 # M10-T002 — Create private draft command
 
-[M10 overview](README.md) · Requires [M10-T001](T001-define-editorial-contract.md)
+[M10 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/commands/articles.ts`
+[Node.js file system guide](https://nodejs.org/api/fs.html) — Compare readFile and createReadStream. How would you enforce a size limit before loading an entire draft?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/commands/articles.ts`
 
 ## Expected result
 
@@ -19,17 +23,5 @@ article draft --id ID --file PATH
 3. Optional AI outline is separate
 4. Validate title/body
 5. Do not publish.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Draft created locally.
-- [ ] Missing file error.
-- [ ] Old revision remains.
 
 **Next** [M10-T003 — Add editing and preview](T003-add-editing-and-preview.md)

@@ -1,10 +1,14 @@
 # M15-T003 — Implement server session guard
 
-[M15 overview](README.md) · Requires [M15-T002](T002-implement-auth-callback-and-sign-out.md)
+[M15 overview](README.md)
 
-## Files
+## Read first
 
-- `discover-github/src/lib/session.ts`
+[Supabase getUser](https://supabase.com/docs/reference/javascript/auth-getuser) — How can the server verify who made a request before it reads private bookmarks?
+
+## Files to create or modify
+
+- **Create** `discover-github/src/lib/session.ts`
 
 ## Expected result
 
@@ -18,15 +22,4 @@ getVerifiedUser(context): Promise<User | null>
 2. Request-scoped client
 3. Unauth saved route redirects login.
 
-## Commands
-
-```bash
-pnpm --dir discover-github exec vitest run
-```
-
-## Checks
-
-- [ ] Expired/forged session denied.
-- [ ] Public route stays accessible.
-
-**Next** [M15-T004 — Verify saved table policies](T004-verify-saved-table-policies.md)
+**Next** [M15-T005 — Implement save/unsave data calls](T005-implement-save-unsave-data-calls.md)

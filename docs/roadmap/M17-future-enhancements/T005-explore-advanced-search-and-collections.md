@@ -1,10 +1,14 @@
 # M17-T005 — Explore advanced search and collections
 
-[M17 overview](README.md) · Requires [M17-T004](T004-evaluate-moderated-community-contributions.md)
+[M17 overview](README.md)
 
-## Files
+## Read first
 
-- `docs/experiments/search-collections.md`
+[Supabase full-text search](https://supabase.com/docs/guides/database/full-text-search) — Try ranking a title match above a description match.
+
+## Files to create or modify
+
+- **Optional notes** `docs/experiments/search-collections.md`
 
 ## Expected result
 
@@ -14,20 +18,8 @@ SearchExperiment
 
 ## Steps
 
-1. Benchmark full-text ranking, topic pages and user collections on realistic data
+1. Explore full-text ranking, topic pages and user collections
 2. Choose only measured valuable features
 3. Plan indexes and RLS.
-
-## Commands
-
-```bash
-# No command is required until this optional task is promoted.
-# Use a disposable local environment for experiments.
-```
-
-## Checks
-
-- [ ] Measured improvement and scope approval.
-- [ ] No regression to URL filters.
 
 **Next** [M17-T006 — Evaluate trend discovery reconciliation](T006-evaluate-trend-discovery-reconciliation.md)

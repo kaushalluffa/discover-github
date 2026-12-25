@@ -1,11 +1,15 @@
 # M11-T001 — Specify publication manifest
 
-[M11 overview](README.md) · Requires [M10-T006](../M10-editorial-workflow/T006-test-editorial-lifecycle.md), [M04-T006](../M04-database-design/T006-create-local-editorial-and-publication-staging.md), [M10-T005](../M10-editorial-workflow/T005-approve-exact-article-revision.md)
+[M11 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/shared/publish.ts`
-- `docs/contracts/publication.md`
+[RFC 8785 on canonical JSON](https://www.rfc-editor.org/rfc/rfc8785.html) — Read section 3.2.3. Why should two objects with identical fields in different orders produce the same manifest hash?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/shared/publish.ts`
+- **Optional notes** `docs/contracts/publication.md`
 
 ## Expected result
 
@@ -18,17 +22,5 @@ PublishManifestSchema
 1. Allowlist stable ID, name/owner, public URLs, current metadata, approved curated description, optional reviewed summary/article revision
 2. Forbid raw local table copies
 3. Version manifest and hash canonical JSON.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Private keys and notes absent.
-- [ ] Deterministic hash.
-- [ ] Unexpected fields rejected.
 
 **Next** [M11-T002 — Build local readiness validation](T002-build-local-readiness-validation.md)

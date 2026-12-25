@@ -1,10 +1,14 @@
 # M05-T008 — Add repository detail endpoints
 
-[M05 overview](README.md) · Requires [M05-T007](T007-implement-request-scheduler.md)
+[M05 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/github/repositories.ts`
+[GitHub repository details](https://docs.github.com/en/rest/repos/repos#get-a-repository) — Find the fields for stars, forks and subscribers. Which one counts people watching for updates?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/github/repositories.ts`
 
 ## Expected result
 
@@ -19,16 +23,5 @@ getRepository(owner: string, repo: string): Promise<Detail>
 3. Verify ID matches expected
 4. Classify inaccessible 404 separately
 5. Do not treat forks/watchers as stars.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Mock detail returns zero stars and correct subscriber distinction.
-- [ ] Renamed identity preserved.
 
 **Next** [M05-T009 — Add health and usage CLI](T009-add-health-and-usage-cli.md)

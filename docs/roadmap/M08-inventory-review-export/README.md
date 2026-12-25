@@ -1,9 +1,4 @@
-# M08 — Inventory Review Export
-**Status:** Not started  
-**Purpose:** Make local inventory usable through filtering, review workflow and streaming XLSX export.  
-**Prerequisite:** [M07 complete](../M07-metadata-enrichment/README.md)
-
-## Ordered tasks
+# M08 — Review and export
 
 - [ ] [M08-T001 — Define query contract](T001-define-query-contract.md)
 - [ ] [M08-T002 — Build inventory query](T002-build-inventory-query.md)
@@ -16,13 +11,4 @@
 - [ ] [M08-T009 — Implement streaming XLSX export](T009-implement-streaming-xlsx-export.md)
 - [ ] [M08-T010 — Wire export options and audit](T010-wire-export-options-and-audit.md)
 
-## Verification commands
-
-```bash
-pnpm --dir discovery-engine run test
-# After the relevant CLI command exists:
-pnpm --dir discovery-engine run cli repos list --sort stars --limit 25
-```
-
-Return to [master progress](../01-PROGRESS.md).
-Next: [M09](../M09-ai-research/README.md)
+[Roadmap](../00-START-HERE.md) · [Research selected repos](../M09-ai-research/README.md)

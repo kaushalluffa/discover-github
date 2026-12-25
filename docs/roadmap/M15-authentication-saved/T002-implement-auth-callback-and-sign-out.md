@@ -1,11 +1,15 @@
 # M15-T002 — Implement auth callback and sign-out
 
-[M15 overview](README.md) · Requires [M15-T001](T001-implement-sign-in-method.md)
+[M15 overview](README.md)
 
-## Files
+## Read first
 
-- `discover-github/src/routes/auth/callback.tsx`
-- `discover-github/src/lib/auth.ts`
+[Supabase PKCE flow](https://supabase.com/docs/guides/auth/sessions/pkce-flow) — Trace how a callback code becomes a session. What happens if the same code arrives twice?
+
+## Files to create or modify
+
+- **Create** `discover-github/src/routes/auth/callback.tsx`
+- **Modify** `discover-github/src/lib/auth.ts`
 
 ## Expected result
 
@@ -19,17 +23,5 @@ handleCallback(request): Promise<Response>
 2. Strict allowed same-origin relative returnTo
 3. SignOut clears session
 4. If email/password no callback needed document alternate.
-
-## Commands
-
-```bash
-pnpm --dir discover-github exec vitest run
-```
-
-## Checks
-
-- [ ] External redirect denied.
-- [ ] Logout removes private view.
-- [ ] Callback replay fails safely.
 
 **Next** [M15-T003 — Implement server session guard](T003-implement-server-session-guard.md)

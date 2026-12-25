@@ -15,6 +15,14 @@
     "check": "biome check",
     "deploy": "npm run build && wrangler deploy"
   },
+    "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.30.1",
   "dependencies": {
     "@faker-js/faker": "^10.3.0",
     "@t3-oss/env-core": "^0.13.10",

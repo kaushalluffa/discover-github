@@ -1,10 +1,14 @@
 # M05-T005 — Track API rate limits
 
-[M05 overview](README.md) · Requires [M05-T004](T004-parse-pagination-link-header.md)
+[M05 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/github/rate-limit.ts`
+[GitHub rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) — Which headers tell you how many requests remain and when the quota resets?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/github/rate-limit.ts`
 
 ## Expected result
 
@@ -18,17 +22,5 @@ parseRateLimit(headers: Headers): RateState
 2. Parse epoch seconds carefully
 3. Budgets shared across discovery and enrichment
 4. Preserve last observed headers.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Reset converted correctly.
-- [ ] Missing headers handled.
-- [ ] Quota displayed without token.
 
 **Next** [M05-T006 — Classify failures and retries](T006-classify-failures-and-retries.md)

@@ -1,10 +1,14 @@
 # M06-T004 — Implement atomic page transaction
 
-[M06 overview](README.md) · Requires [M06-T003](T003-implement-checkpoint-storage.md), [M04-T003](../M04-database-design/T003-create-discovery-state-tables.md)
+[M06 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/database/commit-page.ts`
+[Transactions with node-postgres](https://node-postgres.com/features/transactions) — Why must the repository writes and checkpoint update use the same database client?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/database/commit-page.ts`
 
 ## Expected result
 
@@ -20,16 +24,6 @@ commitPage(page: Page, expectedCursor: string): Promise<PageCounts>
 4. Update checkpoint and counters in same transaction
 5. COMMIT
 6. ROLLBACK on any error.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Inject error after upsert and before commit: both rows and cursor unchanged.
 
 ## Coding notes
 
@@ -51,7 +45,5 @@ try {
   tx.release()
 }
 ```
-
-Function names are proposed; use the earlier contracts. For the integration test, seed cursor 100, page IDs 101 and 102 and next=102. Inject an exception immediately after upsert: expected row count and cursor remain unchanged. Repeat without failure: both inserted, checkpoint moves to 102. Retrying with expected cursor 100 fails CAS; no duplicates. Re-read the database before attempting a new run if the commit acknowledgement was lost.
 
 **Next** [M06-T005 — Implement job locking](T005-implement-job-locking.md)

@@ -1,10 +1,14 @@
 # M06-T009 — Implement status and progress
 
-[M06 overview](README.md) · Requires [M06-T008](T008-handle-shutdown-and-rate-limits.md)
+[M06 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/commands/discover-status.ts`
+[PostgreSQL joins](https://www.postgresql.org/docs/current/queries-table-expressions.html) — Which join keeps a new job visible before its first checkpoint exists?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/commands/discover-status.ts`
 
 ## Expected result
 
@@ -23,10 +27,5 @@ discover status
 ```bash
 pnpm --dir discovery-engine run cli discover status
 ```
-
-## Checks
-
-- [ ] Empty DB status clear.
-- [ ] Completed/stopped jobs distinguishable.
 
 **Next** [M06-T010 — Implement incremental and reconciliation](T010-implement-incremental-and-reconciliation.md)

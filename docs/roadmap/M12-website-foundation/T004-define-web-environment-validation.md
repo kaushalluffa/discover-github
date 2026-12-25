@@ -1,11 +1,15 @@
 # M12-T004 — Define web environment validation
 
-[M12 overview](README.md) · Requires [M12-T003](T003-build-shared-responsive-layout.md)
+[M12 overview](README.md)
 
-## Files
+## Read first
 
-- `discover-github/src/env.ts`
-- `discover-github/.env.example`
+[Vite environment variables](https://vite.dev/guide/env-and-mode) — Which variables reach the browser, and which keys must stay out of that bundle?
+
+## Files to create or modify
+
+- **Modify** `discover-github/src/env.ts`
+- **Create** `discover-github/.env.example`
 
 ## Expected result
 
@@ -18,16 +22,5 @@ getPublicEnv(): PublicEnv
 1. Extend the existing T3/Zod schema with `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Check the client bundle for unexpected environment values.
 2. Server secret not needed for public/saved queries
 3. Local default.
-
-## Commands
-
-```bash
-pnpm --dir discover-github exec vitest run
-```
-
-## Checks
-
-- [ ] Production URL never used accidentally in local mode.
-- [ ] Bundle secret scan passes.
 
 **Next** [M12-T005 — Build Supabase clients](T005-build-supabase-clients.md)

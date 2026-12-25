@@ -1,10 +1,14 @@
 # M16-T002 — Create hosted Supabase project
 
-[M16 overview](README.md) · Requires [M16-T001](T001-choose-hosting-and-limits.md)
+[M16 overview](README.md)
 
-## Files
+## Read first
 
-- `docs/runbooks/production.md`
+[Supabase regions](https://supabase.com/docs/guides/platform/regions) — Compare database locations with where you expect the app to run and readers to visit.
+
+## Files to create or modify
+
+- **Optional notes** `docs/runbooks/production.md`
 
 ## Expected result
 
@@ -22,10 +26,5 @@ production project ref
 ## Commands
 
 After approval, verify the project reference and region in the Supabase dashboard against the runbook. Record only nonsecret evidence.
-
-## Checks
-
-- [ ] Ref distinct from local/staging.
-- [ ] Secrets absent from Git.
 
 **Next** [M16-T003 — Review and deploy shared migrations](T003-review-and-deploy-shared-migrations.md)

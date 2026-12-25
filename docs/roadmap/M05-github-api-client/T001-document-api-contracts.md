@@ -1,11 +1,14 @@
 # M05-T001 — Document API contracts
 
-[M05 overview](README.md) · Requires [M04-T013](../M04-database-design/T013-verify-schema-and-backup-gate.md), [M00-T005](../M00-planning/T005-define-discovery-scope-and-budget.md)
+[M05 overview](README.md)
 
-## Files
+## Read first
 
-- `docs/contracts/github.md`
-- `discovery-engine/test/github/fixtures/list-page.json`
+[GitHub’s public repository list](https://docs.github.com/en/rest/repos/repos#list-public-repositories) — Compare the sample response with “Get a repository”. Which fields need a second request?
+
+## Files to create or modify
+
+- **Optional notes** `docs/contracts/github.md`
 
 ## Expected result
 
@@ -19,17 +22,5 @@ ListingRepository vs DetailedRepository
 2. Capture sanitized tiny live response
 3. List fields actually present
 4. Explicitly distinguish listing from detail stats.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Fixture contains only observed fields.
-- [ ] Absent stats map to null.
-- [ ] Docs cite API version.
 
 **Next** [M05-T002 — Implement HTTP configuration](T002-implement-http-configuration.md)

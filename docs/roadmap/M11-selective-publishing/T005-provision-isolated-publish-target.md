@@ -1,11 +1,15 @@
 # M11-T005 — Provision isolated publish target
 
-[M11 overview](README.md) · Requires [M11-T004](T004-implement-explicit-batch-approval.md)
+[M11 overview](README.md)
 
-## Files
+## Read first
 
-- `docs/runbooks/publishing.md`
-- `discovery-engine/src/publishing/target.ts`
+[PostgreSQL privileges](https://www.postgresql.org/docs/current/ddl-priv.html) — What is the smallest set of table permissions a publisher needs to write a repo and its receipt?
+
+## Files to create or modify
+
+- **Optional notes** `docs/runbooks/publishing.md`
+- **Create** `discovery-engine/src/publishing/target.ts`
 
 ## Expected result
 
@@ -19,16 +23,5 @@ resolveTarget(env: Config, target: string): PublishTarget
 2. Production project only configured at M16
 3. Check exact expected project ref, environment and DSN
 4. Separate least-privileged publisher credentials.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Local discovery cannot target hosted.
-- [ ] Staging and production ref mismatch refused.
 
 **Next** [M11-T006 — Implement production transaction](T006-implement-production-transaction.md)

@@ -1,10 +1,14 @@
 # M08-T009 — Implement streaming XLSX export
 
-[M08 overview](README.md) · Requires [M08-T008](T008-implement-inventory-stats.md)
+[M08 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/export/xlsx.ts`
+[ExcelJS streaming writer](https://github.com/exceljs/exceljs#streaming-xlsx) — When can you release a row from memory, and what must you commit before closing the file?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/export/xlsx.ts`
 
 ## Expected result
 
@@ -25,17 +29,10 @@ exportInventory(query: InventoryQuery, path: string): Promise<ExportResult>
 
 ```bash
 pnpm --dir discovery-engine add exceljs
-pnpm --dir discovery-engine run test
 ```
-
-## Checks
-
-- [ ] Export zero/null correctly.
-- [ ] Formula text inert.
-- [ ] Row rollover tested with tiny synthetic cap.
 
 ## Coding notes
 
-Use ExcelJS streaming WorkbookWriter and commit individual rows, then worksheet and workbook. Avoid holding all rows in memory. For split-sheet test, inject configured maxDataRows=2 and export 5 rows; expected data counts 2,2,1. Default hard limit is 1,048,575 data rows per sheet if one header row is used. Store descriptions and URL text as string cells; never set a formula from input fields. Handle leading =,+,-,@ defensively when exporting text, including downstream CSV conversion. Verify workbook readback, not only file existence.
+Use ExcelJS streaming WorkbookWriter and commit individual rows, then worksheet and workbook. Avoid holding all rows in memory.  Default hard limit is 1,048,575 data rows per sheet if one header row is used. Store descriptions and URL text as string cells; never set a formula from input fields. Handle leading =,+,-,@ defensively when exporting text, including downstream CSV conversion.
 
 **Next** [M08-T010 — Wire export options and audit](T010-wire-export-options-and-audit.md)

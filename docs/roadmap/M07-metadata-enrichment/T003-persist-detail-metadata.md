@@ -1,10 +1,14 @@
 # M07-T003 — Persist detail metadata
 
-[M07 overview](README.md) · Requires [M07-T002](T002-implement-enrichment-queue.md)
+[M07 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/database/details.ts`
+[GitHub repository details](https://docs.github.com/en/rest/repos/repos#get-a-repository) — Match the fields on a catalogue card to the sample response. Which ID survives a rename?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/database/details.ts`
 
 ## Expected result
 
@@ -18,16 +22,5 @@ saveDetails(id: GithubId, detail: Detail, observedAt: Date): Promise<void>
 2. Store stars, forks, language, topics, dates, license, owner avatar and fields used in cards
 3. Freshness guard
 4. No review changes.
-
-## Commands
-
-```bash
-pnpm --dir discovery-engine run test
-```
-
-## Checks
-
-- [ ] Older response cannot overwrite newer.
-- [ ] Rename maps to same repo ID.
 
 **Next** [M07-T004 — Fetch README content](T004-fetch-readme-content.md)

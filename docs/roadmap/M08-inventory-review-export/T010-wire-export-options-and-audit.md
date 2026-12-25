@@ -1,11 +1,14 @@
 # M08-T010 — Wire export options and audit
 
-[M08 overview](README.md) · Requires [M08-T009](T009-implement-streaming-xlsx-export.md)
+[M08 overview](README.md)
 
-## Files
+## Read first
 
-- `discovery-engine/src/commands/export.ts`
-- `discovery-engine/test/export.test.ts`
+[ExcelJS streaming reader](https://github.com/exceljs/exceljs#streaming-xlsx) — How could you count rows across sheets without loading the whole export into memory?
+
+## Files to create or modify
+
+- **Create** `discovery-engine/src/commands/export.ts`
 
 ## Expected result
 
@@ -17,7 +20,6 @@ repos export --out PATH --limit N
 
 1. Support all/filtered/selected IDs, progress, manifest query/row counts
 2. No overwrite without confirm
-3. Test workbook readback and large streaming memory.
 
 ## Commands
 
@@ -25,11 +27,4 @@ repos export --out PATH --limit N
 pnpm --dir discovery-engine run cli repos export --out exports/sample.xlsx --limit 100
 ```
 
-## Checks
-
-- [ ] Workbook opens.
-- [ ] Row count matches query.
-- [ ] Target path safe.
-- [ ] Interrupted file clearly incomplete.
-
-**Next** [M09-T001 — Choose provider and budget](../M09-ai-research/T001-choose-provider-and-budget.md)
+**Next** [Research selected repos](../M09-ai-research/README.md)

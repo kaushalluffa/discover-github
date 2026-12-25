@@ -1,11 +1,15 @@
 # M15-T001 — Implement sign-in method
 
-[M15 overview](README.md) · Requires [M14-T006](../M14-repository-details/T006-test-detail-and-editorial-display.md)
+[M15 overview](README.md)
 
-## Files
+## Read first
 
-- `discover-github/src/routes/login.tsx`
-- `discover-github/src/lib/auth.ts`
+[Supabase Auth](https://supabase.com/docs/guides/auth) — Compare the sign-in methods. What must a visitor do before they can save a repo?
+
+## Files to create or modify
+
+- **Modify** `discover-github/src/routes/login.tsx`
+- **Create** `discover-github/src/lib/auth.ts`
 
 ## Expected result
 
@@ -15,22 +19,10 @@ signIn(input: SignInInput): Promise<AuthResult>
 
 ## Steps
 
-1. Follow ADR-005
+1. Choose email or OAuth when you add sign-in.
 2. Email/password or chosen OAuth
 3. Use Supabase Auth and validated inputs
 4. Show actionable errors, verification if required
 5. Local callback URLs.
-
-## Commands
-
-```bash
-pnpm --dir discover-github exec vitest run
-```
-
-## Checks
-
-- [ ] Successful login/session.
-- [ ] Wrong credentials handled.
-- [ ] No secret in client logs.
 
 **Next** [M15-T002 — Implement auth callback and sign-out](T002-implement-auth-callback-and-sign-out.md)

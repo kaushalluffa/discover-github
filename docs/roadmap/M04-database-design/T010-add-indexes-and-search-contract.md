@@ -1,11 +1,15 @@
 # M04-T010 — Add indexes and search contract
 
-[M04 overview](README.md) · Requires [M04-T009](T009-create-saved-data-migration.md)
+[M04 overview](README.md)
 
-## Files
+## Read first
 
-- `supabase/migrations/<timestamp>_indexes.sql`
-- `supabase/local/006_indexes.sql`
+[PostgreSQL multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) — How does column order affect an index for filtering by language and sorting by stars?
+
+## Files to create or modify
+
+- **Generate, then edit** `supabase/migrations/<timestamp>_indexes.sql`
+- **Create** `supabase/local/006_indexes.sql`
 
 ## Expected result
 
@@ -19,19 +23,5 @@ stable sort stars DESC NULLS LAST, github_id DESC
 2. GIN topics/search if measured
 3. Index review queue
 4. Use EXPLAIN on synthetic rows.
-
-## Commands
-
-```bash
-./discovery-engine/node_modules/.bin/supabase status
-# Shared migrations: verify pinned CLI local flags before applying.
-./discovery-engine/node_modules/.bin/supabase db push --help
-# On a disposable local database only, run migration and policy tests.
-```
-
-## Checks
-
-- [ ] Expected queries bounded and indexed at scale.
-- [ ] Deterministic ties.
 
 **Next** [M04-T011 — Configure grants and RLS](T011-configure-grants-and-rls.md)
